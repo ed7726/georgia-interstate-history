@@ -1,4 +1,3 @@
-
 """Tests for the NHPN dataset inspection utility."""
 import contextlib
 import io
@@ -16,7 +15,6 @@ from scripts.inspect_nhpn import (
     main,
     report_field_candidates,
 )
-
 
 class TestFindDatasets(unittest.TestCase):
     """Test dataset discovery."""
@@ -84,7 +82,6 @@ class TestFieldCandidates(unittest.TestCase):
             report_field_candidates(["OBJECT_ID", "LENGTH"])
 
         self.assertIn("No obvious candidates found", output.getvalue())
-
 
 class TestInspectDataset(unittest.TestCase):
     """Test inspection of temporary GeoPackage datasets."""
@@ -170,8 +167,6 @@ class TestInspectDataset(unittest.TestCase):
             self.assertIn("FUNC_CLASS", result)
             self.assertIn("Georgia", result)
 
-
-
 class TestMain(unittest.TestCase):
     """Test command-line behavior."""
 
@@ -196,7 +191,6 @@ class TestMain(unittest.TestCase):
                 ["inspect_nhpn.py", "--sample", "-1"],
             ):
                 self.assertEqual(main(), 1)
-
 
 if __name__ == "__main__":
     unittest.main()

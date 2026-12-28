@@ -54,6 +54,7 @@ To inspect a specific dataset:
 ```powershell
 py scripts\inspect_nhpn.py data\raw\path\to\dataset.shp
 ```
+
 If a dataset contains multiple layers, the utility inspects each available layer automatically.
 
 To inspect a different directory:
