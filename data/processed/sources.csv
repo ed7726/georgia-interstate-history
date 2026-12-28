@@ -1,0 +1,9 @@
+source_id,publisher,title,url,use,retrieval_date,version_or_edition,research_notes
+SRC001,FHWA / National Transportation Library,National Highway Planning Network (NHPN),https://rosap.ntl.bts.gov/view/dot/54952,Geographic highway network,,,Inspect edition date schema and reuse terms.
+SRC002,National Transportation Library,NHPN Dataset ZIP 1,https://rosap.ntl.bts.gov/view/dot/54952/dot_54952_DS6.zip,Geographic highway network,,,Official NTL download; not yet downloaded or inspected.
+SRC003,National Transportation Library,NHPN Dataset ZIP 2,https://rosap.ntl.bts.gov/view/dot/54952/dot_54952_DS7.zip,Geographic highway network,,,Official NTL download; not yet downloaded or inspected.
+SRC004,National Bureau of Economic Research,Transportation Economics in the 21st Century: Highway Data (PR-511 research archive),https://www.nber.org/research/data/transportation-economics-21st-century-highway-data,Historical segment data,,,Verify exact archive page and downloadable assets before use.
+SRC005,Georgia Department of Transportation,Historic Context of the Interstate Highway System in Georgia (2007),https://www.dot.ga.gov/DriveSmart/MapsData/Pages/HistoricalMaps.aspx,Georgia historical narrative,,,URL currently points to GDOT historical maps; replace with exact report URL after retrieval. Initial event leads are unverified.
+SRC006,Georgia Department of Transportation,Historic Highway Maps,https://www.dot.ga.gov/DriveSmart/MapsData/Pages/HistoricalMaps.aspx,Historical map evidence,,,Map edition corroborates network presence but does not alone prove opening date.
+SRC007,Georgia Archives,Transportation and highway records,https://www.georgiaarchives.org/,Archival records,,,Search finding aids for highway maps plans and construction records.
+SRC008,U.S. Department of Transportation,FOIA request information,https://www.transportation.gov/foia,Records request route,,,Potential route if public PR-511 materials are insufficient.
