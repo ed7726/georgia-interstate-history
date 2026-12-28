@@ -1,0 +1,12 @@
+event_id,segment_id,route_id,state,location_description,event_type,event_date,date_end,date_precision,source_id,source_reference,source_wording,verification_status,confidence,notes
+GA-I75-TIFTON-001,,I-75,Georgia,Tifton / Turner County area,construction_start,1953,,year,SRC005,GDOT 2007 Historic Context report (page to verify),,research_lead,,Initial research lead only; confirm exact segment limits and source page before mapping.
+GA-I75-FORSYTH-001,,I-75,Georgia,Forsyth Bypass,contract_award,1956-12,,month,SRC005,GDOT 2007 Historic Context report (page to verify),,research_lead,,Contract award is not physical construction start.
+GA-I75-ATLANTA-001,,I-75,Georgia,West Paces Ferry Road / Atlanta,opened_to_traffic,1957,,year,SRC005,GDOT 2007 Historic Context report (page to verify),,research_lead,,Initial lead; verify precise segment and date.
+GA-I285-DORAVILLE-001,,I-285,Georgia,Doraville area,contract_award,1958-06,,month,SRC005,GDOT 2007 Historic Context report (page to verify),,research_lead,,Initial lead; contract award is not groundbreaking.
+GA-I75-TIFTURNER-001,,I-75,Georgia,Tift and Turner counties,dedication,1959-10-09,,day,SRC005,GDOT 2007 Historic Context report (page to verify),,research_lead,,Verify whether traffic opening occurred earlier.
+GA-I285-DORAVILLE-002,,I-285,Georgia,Doraville area,route_completion,1963,,year,SRC005,GDOT 2007 Historic Context report (page to verify),,research_lead,,Determine exact opening date and limits.
+GA-I75-I85-CONNECTOR-001,,I-75 / I-85,Georgia,Downtown Atlanta Connector,opened_to_traffic,1964,,year,SRC005,GDOT 2007 Historic Context report (page to verify),,research_lead,,Resolve route-specific segment geometry and source page.
+GA-I285-ATLANTA-001,,I-285,Georgia,Atlanta Perimeter,dedication,1969-10-15,,day,SRC005,GDOT 2007 Historic Context report (page to verify),,research_lead,,Reported opening ceremony; verify first traffic date separately.
+GA-ORIGINAL-INTERSTATES-001,,Multiple,Georgia,Statewide border-to-border routes,route_completion,1977,,year,SRC005,GDOT annual report / Historic Context report,,research_lead,,Must split into route- and segment-specific events before mapping.
+GA-I185-001,,I-185,Georgia,Columbus area,opened_to_traffic,1978-08,,month,SRC005,GDOT annual report 1978–1979,,research_lead,,Verify endpoints and exact opening date.
+GA-I16-001,,I-16,Georgia,Final original-system segment,opened_to_traffic,1978-09-22,,day,SRC005,GDOT annual report / Historic Context report,,research_lead,,Verify segment endpoints and source page.
