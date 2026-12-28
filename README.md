@@ -1,12 +1,12 @@
-# U.S. Interstate Highway History
+# Georgia Interstate Highway History
 
-A historical geospatial research and visualization project documenting the development of the U.S. Interstate Highway System, beginning with a Georgia pilot and expanding nationwide.
+A historical geospatial research and visualization project documenting the development of Georgia's Interstate Highway System.
 
-## Project approach
+## Project scope
 
-Georgia is the pilot state. The repository will ultimately contain the nationwide project; state-by-state work will use the same data model and research standards.
+This repository is dedicated to **Georgia only**. It is a standalone state-level portfolio project. A future nationwide Interstate project will live in a separate repository.
 
-The project aims to map individual Interstate road segments and show their historical milestones on a timeline. Construction start, opening to traffic, and Interstate designation are recorded as separate events.
+The project maps individual Interstate road segments and shows their historical milestones on a timeline. Construction start, opening to traffic, and Interstate designation are recorded as separate events.
 
 ## Current status
 
@@ -16,7 +16,7 @@ The project aims to map individual Interstate road segments and show their histo
 
 The project uses two linked tables rather than relying only on date columns in a single segment table:
 
-- `data/processed/segments.csv`: one row per mapped road segment, with its route, state, endpoints, length, and geometry reference.
+- `data/processed/segments.csv`: one row per mapped Georgia road segment, with its route, endpoints, length, and geometry reference.
 - `data/processed/historical_events.csv`: one row per historical event associated with a route or segment. This supports multiple milestones, multiple sources, uncertain dates, and conflicting evidence.
 - `data/processed/sources.csv`: source register and provenance.
 
@@ -26,7 +26,7 @@ Dates use ISO format where possible. If only a year is supported, use `YYYY` and
 
 ## Geographic data
 
-Start with FHWA's National Highway Planning Network (NHPN), distributed through the National Transportation Library. The cited edition is older, so document its vintage and compare with current state GIS data before publication.
+Start with FHWA's National Highway Planning Network (NHPN), distributed through the National Transportation Library. The cited edition is older, so document its vintage and compare with current Georgia DOT GIS data before publication.
 
 - Dataset landing page: https://rosap.ntl.bts.gov/view/dot/54952
 - ZIP 1: https://rosap.ntl.bts.gov/view/dot/54952/dot_54952_DS6.zip
@@ -48,7 +48,7 @@ The exact PR-511 downloadable file URLs and report citations must be captured fr
 - Record date precision (day, month, year, approximate) and never manufacture exact dates from year-only evidence.
 - Keep conflicting claims as separate observations until reconciled.
 - Do not infer an opening date from a map edition alone; a map can corroborate that a route existed by its publication date.
-- Validate mapped segment lengths against FHWA/HPMS or state DOT mileage where possible.
+- Validate mapped segment lengths against FHWA/HPMS or Georgia DOT mileage where possible.
 - Do not publish scanned copyrighted maps or large raw datasets unless reuse terms permit it; link to source documents and document licensing.
 
 ## Planned milestones
@@ -58,8 +58,7 @@ The exact PR-511 downloadable file URLs and report citations must be captured fr
 3. Reconcile Georgia milestones against GDOT reports, maps, and archival records.
 4. Build a segment-level geographic dataset with event dates and provenance.
 5. Create an interactive map with a year slider, route filters, and event-type styling.
-6. Validate the Georgia workflow, then expand the same data model to all states.
-7. Add nationwide summaries such as annual mileage opened and route completion timelines.
+6. Validate the Georgia dataset and publish the completed Georgia project.
 
 ## Local setup
 
