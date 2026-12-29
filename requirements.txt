@@ -2,3 +2,4 @@ pandas>=2.0
 geopandas>=0.14
 shapely>=2.0
 pyogrio>=0.7
+folium==1.0.0
