@@ -33,7 +33,12 @@ def extract_georgia_interstates() -> gpd.GeoDataFrame:
 
     gdf = gpd.read_file(SOURCE)
 
-    required_fields = {"STFIPS", *SIGN_TYPE_FIELDS}
+    required_fields = {
+        "STFIPS",
+        "FCLASS",
+        "MILES",
+        *SIGN_TYPE_FIELDS,
+    }
     missing_fields = required_fields.difference(gdf.columns)
 
     if missing_fields:

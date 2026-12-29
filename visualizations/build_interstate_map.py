@@ -1,6 +1,7 @@
 
 """Build an interactive Georgia Interstate map with Census boundaries."""
 
+import re
 from html import escape
 from pathlib import Path
 
@@ -80,6 +81,38 @@ ROUTE_COLORS = {
 }
 
 
+def normalize_folium_ids(path: Path) -> None:
+    """Replace randomly generated Folium IDs with stable sequential IDs."""
+
+    html = path.read_text(encoding="utf-8")
+
+    pattern = re.compile(
+        r"\b((?:map|feature_group|geo_json|marker|circle_marker|"
+        r"div_icon|layer_control|tile_layer|element|macro_element|"
+        r"html|popup))_([0-9a-f]{32})"
+    )
+    replacements: dict[str, str] = {}
+
+    def replace_id(match: re.Match[str]) -> str:
+        original_id = match.group(0)
+
+        if original_id not in replacements:
+            prefix = match.group(1)
+            replacements[original_id] = (
+                f"{prefix}_{len(replacements):04d}"
+            )
+
+        return replacements[original_id]
+
+    normalized_html = pattern.sub(replace_id, html)
+
+    path.write_text(
+        normalized_html,
+        encoding="utf-8",
+        newline="",
+    )
+
+
 def get_route_associations(gdf: gpd.GeoDataFrame) -> pd.DataFrame:
     """Expand Interstate sign designations into one row per route association."""
     associations = []
@@ -90,19 +123,22 @@ def get_route_associations(gdf: gpd.GeoDataFrame) -> pd.DataFrame:
 
         mask = (
             gdf[type_field]
-            .astype(str)
+            .astype("string")
             .str.strip()
             .str.upper()
             .eq("I")
         )
 
         selected = gdf.loc[mask].copy()
-        selected["route"] = selected[number_field].astype(str).str.strip()
+        selected["route"] = (
+            selected[number_field]
+            .astype("string")
+            .str.strip()
+        )
 
         selected = selected[
             selected["route"].notna()
             & selected["route"].ne("")
-            & selected["route"].ne("nan")
         ]
 
         associations.append(selected)
@@ -161,6 +197,7 @@ def add_geographic_background(
             "fillOpacity": 0,
         },
         name="Georgia State Boundary",
+        interactive=False,
     ).add_to(state_group)
 
     state_group.add_to(m)
@@ -200,7 +237,7 @@ def add_geographic_background(
                 ">{city_name}</div>
                 """,
             ),
-            tooltip=place["NAME"],
+            tooltip=city_name,
         ).add_to(label_group)
 
     label_group.add_to(m)
@@ -210,11 +247,9 @@ def add_geographic_background(
 
 def add_interstate_routes(
     m: folium.Map,
-    gdf: gpd.GeoDataFrame,
+    associations: pd.DataFrame,
 ) -> None:
     """Add individually selectable Interstate route layers."""
-
-    associations = get_route_associations(gdf)
 
     for route in sorted(
         associations["route"].unique(),
@@ -232,14 +267,19 @@ def add_interstate_routes(
         )
 
         for _, record in route_data.iterrows():
+            recid = escape(str(record["RECID"]))
+            fclass = escape(str(record["FCLASS"]))
+            miles = escape(str(record["MILES"]))
+            version = escape(str(record["VERSION"]))
+            route_label = escape(str(route))
             popup_html = f"""
             <div style="width: 230px;">
-                <h4>I-{route}</h4>
-                <b>NHPN Record ID:</b> {record['RECID']}<br>
-                <b>Functional Class:</b> {record['FCLASS']}<br>
+                <h4>I-{route_label}</h4>
+                <b>NHPN Record ID:</b> {recid}<br>
+                <b>Functional Class:</b> {fclass}<br>
                 <b>Reported Segment Length:</b>
-                {record['MILES']} miles<br>
-                <b>Dataset Version:</b> {record['VERSION']}
+                {miles} miles<br>
+                <b>Dataset Version:</b> {version}
             </div>
             """
 
@@ -255,14 +295,14 @@ def add_interstate_routes(
                     "opacity": 1,
                 },
                 popup=folium.Popup(popup_html, max_width=300),
-                tooltip=f"I-{route} | RECID {record['RECID']}",
+                tooltip=f"I-{route_label} | RECID {recid}",
             ).add_to(feature_group)
 
         feature_group.add_to(m)
 
 
 def create_map(
-    gdf: gpd.GeoDataFrame,
+    associations: pd.DataFrame,
     counties: gpd.GeoDataFrame,
     places: gpd.GeoDataFrame,
 ) -> folium.Map:
@@ -284,7 +324,7 @@ def create_map(
     )
 
     add_geographic_background(m, counties, places)
-    add_interstate_routes(m, gdf)
+    add_interstate_routes(m, associations)
 
     folium.LayerControl(
         collapsed=False,
@@ -336,6 +376,8 @@ def main() -> None:
 
     print("Loading Georgia Interstate data...")
     gdf = gpd.read_file(SOURCE, layer=LAYER_NAME)
+    if gdf.empty:
+        raise ValueError("NHPN dataset contains no records.")
 
     required_fields = {
         "RECID",
@@ -349,9 +391,7 @@ def main() -> None:
         "SIGNT3",
         "SIGNN3",
     }
-
     missing = required_fields.difference(gdf.columns)
-
     if missing:
         raise ValueError(f"Missing required fields: {sorted(missing)}")
 
@@ -360,6 +400,21 @@ def main() -> None:
     print("Loading Census boundary data...")
     counties = gpd.read_file(COUNTY_SOURCE)
     places = gpd.read_file(PLACES_SOURCE)
+
+    if counties.empty:
+        raise ValueError("County dataset contains no records.")
+
+    if places.empty:
+        raise ValueError("Places dataset contains no records.")
+    if "NAME" not in counties.columns:
+        raise ValueError(
+            "County dataset is missing required field: NAME"
+        )
+
+    if "NAME" not in places.columns:
+        raise ValueError(
+            "Places dataset is missing required field: NAME"
+        )
 
     # Ensure all layers use WGS84.
     gdf = gdf.to_crs(epsg=4326)
@@ -371,6 +426,11 @@ def main() -> None:
 
     associations = get_route_associations(gdf)
 
+    if associations.empty:
+        raise ValueError(
+            "No Interstate route associations were found in the NHPN data."
+        )
+
     print(
         f"Found {len(associations):,} unique "
         "record-route associations."
@@ -378,8 +438,9 @@ def main() -> None:
 
     print("Building interactive map...")
 
-    m = create_map(gdf, counties, places)
+    m = create_map(associations, counties, places)
     m.save(OUTPUT)
+    normalize_folium_ids(OUTPUT)
 
     print("\nMap created successfully.")
     print(f"Output: {OUTPUT.relative_to(ROOT)}")
