@@ -4,7 +4,7 @@ A historical geospatial research and visualization project documenting the devel
 
 ## Project scope
 
-This repository is dedicated to **Georgia only**. It is a standalone state-level portfolio project. A future nationwide Interstate project will live in a separate repository.
+This repository is dedicated to **Georgia only**. It is a standalone state-level portfolio project. 
 
 The project maps individual Interstate road segments and shows their historical milestones on a timeline. Construction start, opening to traffic, and Interstate designation are recorded as separate events.
 
